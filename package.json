@@ -1,0 +1,11 @@
+{
+    "name": "blogy-styles",
+    "private": true,
+    "scripts": {
+        "build": "sass --no-source-map assets/scss/style.scss public/assets/style.css",
+        "watch": "sass --watch --no-source-map assets/scss/style.scss public/assets/style.css"
+    },
+    "devDependencies": {
+        "sass": "1.97.3"
+    }
+}
