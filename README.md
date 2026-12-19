@@ -61,6 +61,12 @@ bin/seed.php             Сидер
 
 ## Проверка
 
+```bash
+make test
+```
+
+PHPUnit запускает unit- и интеграционные тесты на отдельной MySQL-базе. Приложение и тесты используют PHP 8.3.
+
 - Главная — [localhost:8080](http://localhost:8080).
 - Категория с двумя страницами — [localhost:8080/category/1](http://localhost:8080/category/1).
 - Сортировка по просмотрам — [localhost:8080/category/1?sort=views&page=2](http://localhost:8080/category/1?sort=views&page=2).

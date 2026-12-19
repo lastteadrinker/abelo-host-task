@@ -11,7 +11,10 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --prefer-dist --no-scripts
 
-FROM php-base
+FROM dependencies AS test-dependencies
+RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --no-scripts
+
+FROM php-base AS app
 WORKDIR /var/www/html
 COPY .docker/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY --from=dependencies /app/vendor ./vendor
@@ -21,3 +24,11 @@ COPY public ./public
 COPY bin ./bin
 COPY database ./database
 RUN mkdir -p var/compile && chown -R www-data:www-data var
+
+FROM app AS test
+COPY --from=test-dependencies /app/vendor ./vendor
+COPY tests ./tests
+COPY phpunit.xml ./phpunit.xml
+CMD ["vendor/bin/phpunit"]
+
+FROM app AS runtime
