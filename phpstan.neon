@@ -1,0 +1,14 @@
+includes:
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+
+parameters:
+    level: max
+    phpVersion: 80100
+    paths:
+        - src
+        - public/index.php
+        - bin
+        - database/seed-data.php
+        - tests
+    tmpDir: var/phpstan

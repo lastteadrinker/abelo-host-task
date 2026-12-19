@@ -28,7 +28,7 @@ RUN mkdir -p var/compile && chown -R www-data:www-data var
 FROM app AS test
 COPY --from=test-dependencies /app/vendor ./vendor
 COPY tests ./tests
-COPY phpunit.xml ./phpunit.xml
+COPY phpunit.xml phpstan.neon .php-cs-fixer.php composer.json composer.lock ./
 CMD ["vendor/bin/phpunit"]
 
 FROM app AS runtime

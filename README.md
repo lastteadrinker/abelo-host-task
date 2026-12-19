@@ -62,10 +62,13 @@ bin/seed.php             Сидер
 ## Проверка
 
 ```bash
-make test
+make check   # PHPStan (максимальный уровень), PHP-CS-Fixer и PHPUnit
+make stan    # статический анализ
+make style   # проверка PSR-12
+make test    # unit- и интеграционные тесты
 ```
 
-PHPUnit запускает unit- и интеграционные тесты на отдельной MySQL-базе. Приложение и тесты используют PHP 8.3.
+Приложение и тестовый Docker-образ используют PHP 8.3. PHPUnit использует отдельную MySQL-базу с временным хранилищем. PHPStan, PHP-CS-Fixer и PHPUnit устанавливаются только для разработки.
 
 - Главная — [localhost:8080](http://localhost:8080).
 - Категория с двумя страницами — [localhost:8080/category/1](http://localhost:8080/category/1).
