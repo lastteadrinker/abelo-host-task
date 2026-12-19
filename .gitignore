@@ -1,0 +1,7 @@
+/vendor/
+/node_modules/
+/var/
+/.idea/
+/.env
+/.docker/.env
+/Снимок экрана*.png
